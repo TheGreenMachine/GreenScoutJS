@@ -63,6 +63,17 @@ export const users = [
     Score: 4,
     LifeScore: 7,
     HighScore: 72,
+  },
+  {
+    uuid: 5,
+    certificate: 5,
+    role: "admin",
+    username: "SalaarK",
+    password: "AdminSalaarKarimi",
+    DisplayName: "Salaar Karimi",
+    Score: 1231351,
+    LifeScore: 123,
+    HighScore: 1291023,
   }
 ];
 

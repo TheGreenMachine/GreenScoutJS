@@ -73,6 +73,14 @@ function App() {
             }
           />
           <Route
+            path="/pitscout"
+            element={
+              <ProtectedRoute>
+                <Matchform />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/leaderBoard"
             element={
               <ProtectedRoute>
