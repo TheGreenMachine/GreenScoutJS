@@ -125,7 +125,7 @@
   border: solid 2px var(--border-color-faded);
   display: block;
   margin-top: var(--matchform-matchteam-margin-top);
-  height: var(--matchform-element-height);
+  height: var(--matchform-matchteam-height);
   width: calc(100% - var(--matchform-child-width-to-subtract));
   margin-left: var(--matchform-child-margin-side);
 }
@@ -179,7 +179,7 @@
   border: solid 2px var(--border-color-faded);
   display: block;
   margin-top: var(--matchform-matchteam-margin-top);
-  height: var(--matchform-element-height);
+  height: var(--matchform-matchteam-height);
   width: calc(100% - var(--matchform-child-width-to-subtract));
   margin-left: var(--matchform-child-margin-side);
 }

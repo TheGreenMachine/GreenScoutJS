@@ -82,91 +82,100 @@ html {
   --offline-color-start: rgb(255, 40, 40);
   --offline-color-end: rgb(255, 0, 0);
 
+  /* Device sizing variables */
+  --height: 1024px;
+  --width: 600px;
+  --inspect-height-change: calc(2721025421/1666650000);
+  --inspect-width-change: calc(49/30);
+  --page-height: calc(950px * var(--inspect-height-change));
+  --page-width: calc(600px * var(--inspect-width-change));
+
   /* General Sizing Variables */
-  --font-size-large: 3vh;
-  --font-size-small: 2.5vh;
-  --font-size-cycle: clamp(0.7rem, 1.8vh, 0.95rem);
+  --font-size-large: calc(var(--page-height) * 0.05);
+  --font-size-small: calc(var(--page-height) * 0.04);
+  --font-size-cycle: clamp(var(--page-height) * 0.03);
   --font-weight: 1;
   --border-radius: none;
   --border-radius-slider: 20%;
-  --page-height: 100dvh;
-  --page-width: 100vw;
   --content-height: calc(var(--page-height) - var(--navbar-height));
   --content-width: var(--page-width);
-  --element-height: clamp(3.8rem, 20.2vh, 10rem);
+  --element-height: calc(var(--page-height) * 0.202);
 
   /* Navbar Sizing Variables */
-  --sidenav-width: 75vw;
-  --navbar-height: clamp(5rem, 10vh, 6.5rem);
-  --sidenav-usertile-height: 0%;
-  --sidenav-usertile-width: 15vh;
+  --sidenav-width: calc(var(--page-width) * 0.75);
+  --navbar-height: calc(var(--page-height) * 0.115);
+  --sidenav-usertile-height: calc(var(--page-height) * 0);
+  --sidenav-usertile-width: calc(var(--page-height) * 0.15);
   --sidenav-section-height: calc((100% - var(--sidenav-usertile-height)) / 2);
-  --navbar-hamburger-padding: 15px;
-  --navbar-hamburger-top-distance: -6px;
-  --navbar-text-padding-top: 5px;
-  --sidenav-usertile-margin-bottom: 3vw;
-  --sidenav-userimage-size: clamp(1.5rem, 3vw, 2.5rem);
-  --sidenav-usertext-h1-margin-top: 1.7vh;
-  --sidenav-usertext-p-margin-top: -4.3vh;
-  --sidenav-usertext-p-margin-left: 0.2vw;
+  --navbar-hamburger-padding: calc(var(--page-height) * 0.015789);
+  --navbar-hamburger-top-distance: calc(var(--page-height) * -0.006316);
+  --navbar-text-padding-top: calc(var(--page-height) * 0.006316);
+  --sidenav-usertile-margin-bottom: calc(var(--page-width) * 0.03);
+  --sidenav-userimage-size: calc(var(--page-width) * 0.15);
+  --sidenav-usertext-h1-margin-top: calc(var(--page-height) * 0.17);
+  --sidenav-usertext-p-margin-top: calc(var(--page-height) * -0.43);
+  --sidenav-usertext-p-margin-left: calc(var(--page-width) * 0.02);
   --sidenav-padding-top: 60px;
 
   /* Login Sizing Variables */
-  --login-h1-height: 3vh;
-  --login-h1-margin-top: 4vh;
-  --login-error-message-margin: 10px 0;
-  --login-element-width: 50rem;
-  --login-element-height: clamp(4.8rem, 6.2vh, 6.6rem);
-  --login-box-margin-top: 5vh;
-  --login-box-margin-bottom: 1.5vh;
-  --login-box-padding-left: calc(var(--login-box-background-size) + 1vh);
-  --login-box-background-size: 3vh;
-  --login-box-background-position: 5px 1.2vh;
-  --login-button-height: clamp(2.5rem, 6vh, 4rem);
+  --login-h1-height: calc(var(--page-height) * 0.0475);
+  --login-h1-margin-top: calc(var(--page-height) * 0.0333);
+  --login-error-message-margin: calc(var(--page-height) * 0.0167) 0;
+  --login-element-width: calc(var(--page-width) * 0.8333);
+  --login-element-height: calc(var(--page-height) * 0.06634);
+  --login-box-margin-top: calc(var(--page-height) * 0.05);
+  --login-box-margin-bottom: calc(var(--page-height) * 0.015);
+  --login-box-padding-left: calc(
+    var(--login-box-background-size) + calc(var(--page-height) * 0.01)
+  );
+  --login-box-background-size: calc(var(--page-height) * 0.03);
+  --login-box-background-position: 5px calc(var(--page-height) * 0.012);
+  --login-button-height: calc(var(--page-height) * 0.05);
 
   /* Match Form Sizing Variables */
-  --matchform-sectionbox-margin-vertical: clamp(3.5rem, 5vh, 6rem);
-  --matchform-sectionbox-padding-top: clamp(1.5rem, 7.5vh, 2rem);
-  --matchform-side-panel-width: clamp(4rem, 8vh, 5.5rem);
+  --matchform-sectionbox-margin-vertical: calc(var(--page-height) * 0.035);
+  --matchform-sectionbox-padding-top: calc(var(--page-height) * 0.02);
+  --matchform-side-panel-width: calc(var(--page-height) * 0.07);
   --matchform-grid-template: 1fr var(--matchform-side-panel-width);
-  --matchform-child-margin-side: 1vw;
+  --matchform-child-margin-side: calc(var(--page-width) * 0.01);
   --matchform-child-width-to-subtract: calc(
     var(--matchform-child-margin-side) * 2
   );
   --matchform-element-height: var(--element-height);
-  --matchform-matchteam-margin-top: clamp(0.5rem, 1.5vh, 1rem);
-  --matchform-header-padding-top: 5px;
-  --matchform-header-end-margin-top: clamp(2rem, 8vh, 5rem);
-  --matchform-notes-height: 35vh;
-  --matchform-cycle-container-height: clamp(16rem, 40vh, 28rem);
-  --matchform-cycle-item-height: clamp(4rem, 9vh, 6rem);
-  --matchform-cycle-item-margin-bottom: clamp(0.3rem, 1vw, 0.6rem);
-  --matchform-cycle-item-image-height: clamp(1.8rem, 4vh, 2.6rem);
-  --matchform-cycle-item-image-width: clamp(1.8rem, 4vh, 2.6rem);
+  --matchform-matchteam-margin-top: calc(var(--page-height) * 0.0015);
+  --matchform-matchteam-height: calc(var(--matchform-element-height) * 0.5);
+  --matchform-header-padding-top: calc(var(--page-height) * 0.0005263);
+  --matchform-header-end-margin-top: calc(var(--page-height) * 0.08);
+  --matchform-notes-height: calc(var(--page-height) * 0.35);
+  --matchform-cycle-container-height: calc(var(--page-height) * 0.4);
+  --matchform-cycle-item-height: calc(var(--page-height) * 0.09);
+  --matchform-cycle-item-margin-bottom: calc(var(--page-width) * 0.01);
+  --matchform-cycle-item-image-height: calc(var(--page-height) * 0.04);
+  --matchform-cycle-item-image-width: calc(var(--page-height) * 0.04);
   --matchform-cycle-delete-height: 30%;
   --matchform-cycle-delete-width: 10%;
   --matchform-cycle-text-padding-top: 5%;
   --matchform-cycle-text-padding-left: 5%;
   --matchform-cycle-text-width: 25;
-  --matchform-bottomspace-height: clamp(4rem, 15vh, 10rem);
-  --matchform-bottomspace-max-height: 80px;
-  --matchform-notes-padding: 1em;
+  --matchform-bottomspace-height: calc(var(--page-height) * 0.15);
+  --matchform-bottomspace-max-height: calc(var(--page-height) * 0.084211);
+  --matchform-notes-padding: calc(var(--page-height) * 0.016842);
 
   /* Match Form Checkbox Sizing Variables */
-  --check-text-height: 30px;
-  --check-padding-top: 1vh;
-  --check-div-height: clamp(2.4rem, 6vh, 3.5rem);
-  --check-div-margin: 5vh;
-  --check-size: clamp(3.1rem, 4.5vh, 5.6rem);
-  --check-container-padding-left: 35px;
-  --check-container-margin-bottom: 12px;
-  --check-mark-left: 1vw;
-  --check-mark-after-left: 9px;
-  --check-mark-after-top: 5px;
+  --check-text-height: calc(var(--page-height) * 0.031579);
+  --check-padding-top: calc(var(--page-height) * 0.01);
+  --check-div-height: calc(var(--page-height) * 0.06);
+  --check-div-margin: calc(var(--page-height) * 0.05);
+  --check-size: calc(var(--page-height) * 0.06);
+  --check-container-padding-left: calc(var(--page-width) * 0.058333);
+  --check-container-margin-bottom: calc(var(--page-height) * 0.012632);
+  --check-mark-left: calc(var(--page-width) * 0.01);
+  --check-mark-after-left: 13%;
+  --check-mark-after-top: 8.9%;
   --check-mark-after-size: calc(var(--check-size) * 0.5);
-  --check-special-margin-left: 7.5vw;
-  --check-auto-text-padding-top: 1vh;
-  --check-auto-text-width: 80vw;
+  --check-special-margin-left: calc(var(--page-width) * 0.075);
+  --check-auto-text-padding-top: calc(var(--page-height) * 0.01);
+  --check-auto-text-width: calc(var(--page-width) * 0.8);
   --check-mark-after-margin-left: calc(var(--check-mark-after-size) * 0.5);
   --check-mark-after-margin-top: calc(var(--check-mark-after-size) * 0.15);
 
