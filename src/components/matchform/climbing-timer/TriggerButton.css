@@ -89,7 +89,7 @@
   box-shadow: none;
   cursor: pointer;
   margin-top: var(--matchform-matchteam-margin-top);
-  margin-bottom: var(--matchform-matchteam-margin-top);
+  margin-bottom: var(--trigger-margin-bottom);
 }
 
 #resetbutton:hover {

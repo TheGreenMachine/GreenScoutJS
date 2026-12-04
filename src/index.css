@@ -85,15 +85,17 @@ html {
   /* Device sizing variables */
   --height: 1024px;
   --width: 600px;
-  --inspect-height-change: calc(2721025421/1666650000);
-  --inspect-width-change: calc(49/30);
+  --inspect-height-change: calc(
+    2721025421/1666650000
+  ); /* calc(2721025421/1666650000) */
+  --inspect-width-change: calc(49/30); /* calc(49/30) */
   --page-height: calc(950px * var(--inspect-height-change));
   --page-width: calc(600px * var(--inspect-width-change));
 
   /* General Sizing Variables */
   --font-size-large: calc(var(--page-height) * 0.05);
   --font-size-small: calc(var(--page-height) * 0.04);
-  --font-size-cycle: clamp(var(--page-height) * 0.03);
+  --font-size-cycle: calc(var(--page-height) * 0.02);
   --font-weight: 1;
   --border-radius: none;
   --border-radius-slider: 20%;
@@ -109,13 +111,12 @@ html {
   --sidenav-section-height: calc((100% - var(--sidenav-usertile-height)) / 2);
   --navbar-hamburger-padding: calc(var(--page-height) * 0.015789);
   --navbar-hamburger-top-distance: calc(var(--page-height) * -0.006316);
-  --navbar-text-padding-top: calc(var(--page-height) * 0.006316);
   --sidenav-usertile-margin-bottom: calc(var(--page-width) * 0.03);
   --sidenav-userimage-size: calc(var(--page-width) * 0.15);
   --sidenav-usertext-h1-margin-top: calc(var(--page-height) * 0.17);
   --sidenav-usertext-p-margin-top: calc(var(--page-height) * -0.43);
   --sidenav-usertext-p-margin-left: calc(var(--page-width) * 0.02);
-  --sidenav-padding-top: 60px;
+  --sidenav-padding-top: calc(var(--page-height) * 0.065);
 
   /* Login Sizing Variables */
   --login-h1-height: calc(var(--page-height) * 0.0475);
@@ -123,19 +124,20 @@ html {
   --login-error-message-margin: calc(var(--page-height) * 0.0167) 0;
   --login-element-width: calc(var(--page-width) * 0.8333);
   --login-element-height: calc(var(--page-height) * 0.06634);
-  --login-box-margin-top: calc(var(--page-height) * 0.05);
   --login-box-margin-bottom: calc(var(--page-height) * 0.015);
   --login-box-padding-left: calc(
     var(--login-box-background-size) + calc(var(--page-height) * 0.01)
   );
   --login-box-background-size: calc(var(--page-height) * 0.03);
-  --login-box-background-position: 5px calc(var(--page-height) * 0.012);
   --login-button-height: calc(var(--page-height) * 0.05);
 
   /* Match Form Sizing Variables */
   --matchform-sectionbox-margin-vertical: calc(var(--page-height) * 0.035);
   --matchform-sectionbox-padding-top: calc(var(--page-height) * 0.02);
-  --matchform-side-panel-width: calc(var(--page-height) * 0.07);
+  --matchform-side-panel-percent: 0.16;
+  --matchform-side-panel-width: calc(
+    var(--page-width) * var(--matchform-side-panel-percent)
+  );
   --matchform-grid-template: 1fr var(--matchform-side-panel-width);
   --matchform-child-margin-side: calc(var(--page-width) * 0.01);
   --matchform-child-width-to-subtract: calc(
@@ -156,134 +158,100 @@ html {
   --matchform-cycle-delete-width: 10%;
   --matchform-cycle-text-padding-top: 5%;
   --matchform-cycle-text-padding-left: 5%;
-  --matchform-cycle-text-width: 25;
   --matchform-bottomspace-height: calc(var(--page-height) * 0.15);
   --matchform-bottomspace-max-height: calc(var(--page-height) * 0.084211);
   --matchform-notes-padding: calc(var(--page-height) * 0.016842);
 
   /* Match Form Checkbox Sizing Variables */
-  --check-text-height: calc(var(--page-height) * 0.031579);
-  --check-padding-top: calc(var(--page-height) * 0.01);
   --check-div-height: calc(var(--page-height) * 0.06);
-  --check-div-margin: calc(var(--page-height) * 0.05);
   --check-size: calc(var(--page-height) * 0.06);
   --check-container-padding-left: calc(var(--page-width) * 0.058333);
-  --check-container-margin-bottom: calc(var(--page-height) * 0.012632);
-  --check-mark-left: calc(var(--page-width) * 0.01);
   --check-mark-after-left: 13%;
   --check-mark-after-top: 8.9%;
   --check-mark-after-size: calc(var(--check-size) * 0.5);
-  --check-special-margin-left: calc(var(--page-width) * 0.075);
-  --check-auto-text-padding-top: calc(var(--page-height) * 0.01);
   --check-auto-text-width: calc(var(--page-width) * 0.8);
   --check-mark-after-margin-left: calc(var(--check-mark-after-size) * 0.5);
   --check-mark-after-margin-top: calc(var(--check-mark-after-size) * 0.15);
 
   /* Match Form Counter Sizing Variables */
-  --counter-text-padding-top: 5px;
-  --counter-text-height: 30px;
-  --counter-text-margin-bottom: 5vh;
-  --counter-child-margin-vertical: 3vh;
-  --counter-button-height: clamp(2.8rem, 5.2vh, 3.4rem);
-  --counter-add-width: 28%;
-  --counter-subtract-width: 20%;
-  --counter-button-margin-left: 1vw;
+  --counter-child-margin-vertical: calc(var(--page-height) * 0.01);
+  --counter-button-height: calc(var(--page-height) * 0.075);
 
   /* Match Form Slider Sizing Variables */
   --slider-container-width: 55%;
-  --slider-container-margin-bottom: clamp(0.4rem, 3vh, 1.2rem);
+  --slider-container-margin-bottom: calc(var(--page-height) * 0.03);
 
   /* Match Form Accuracy Slider Sizing Variables */
-  --matchform-acclabel-width: clamp(2.8rem, 10vh, 5rem);
-  --matchform-acclabel-height: clamp(1rem, 3vh, 2rem);
+  --matchform-acclabel-width: calc(var(--page-height) * 0.1);
+  --matchform-acclabel-height: calc(var(--page-height) * 0.03);
   --matchform-accslider-width: 70%;
-  --matchform-accslider-height: 1vh;
+  --matchform-accslider-height: calc(var(--page-height) * 0.01);
   --matchform-accslider-margin-right: 10%;
-  --matchform-accslider-thumb-size: clamp(5rem, 10vw, 7rem);
+  --matchform-accslider-thumb-size: calc(var(--page-width) * 0.13);
 
   /* Match Form Collapsible Dropdown Sizing Variables */
-  --collapsible-open-max-height: 9999px;
-  --collapsible-padding: 12px 16px;
+  --collapsible-open-max-height: var(--page-height);
+  --collapsible-padding: calc(var(--page-height) * 0.013)
+    calc(var(--page-height) * 0.017);
 
   /* Match Form Dropdown Sizing Variables */
-  --dropdown-margin-top: 3vh;
-  --dropdown-padding-bottom: 0.5vh;
-  --dropdown-height: clamp(4rem, 5.2vh, 10rem);
-  --dropdown-width: clamp(8rem, 12vh, 15rem);
-  --dropdown-text-padding-top: 5px;
-  --dropdown-text-height: 30px;
-  --dropdown-driverstation-margin-top: 1vh;
-  --dropdown-dtext-height: 3.1vh;
-  --dropdown-dtext-width: 70vw;
+  --dropdown-margin-top: calc(var(--page-height) * 0.03);
+  --dropdown-padding-bottom: calc(var(--page-height) * 0.005);
+  --dropdown-height: calc(var(--page-height) * 0.052);
+  --dropdown-width: calc(var(--page-height) * 0.135);
+  --dropdown-driverstation-margin-top: calc(var(--page-height) * 0.01);
   --dropdown-collect-container-margin-top: 3%;
-  --dropdown-dtext-collect-width: 70vw;
-  --dropdown-collect-margin-top: 0;
-  --dropdown-collect-padding-bottom: 0.5vh;
   --dropdown-park-text-padding-top: 4%;
 
   /* Match Form Trigger Sizing Variables */
-  --trigger-margin-top: 5.7vh;
-  --trigger-margin-bottom: 4.4vh;
-  --trigger-size: clamp(3rem, 6.5vh, 4.5rem);
-  --trigger-stop-image-height: 2vh;
-  --trigger-stop-image-background-size: 1.7vh 1.7vh;
-  --trigger-stop-image-background-position: 2vh 0vh;
-  --trigger-reset-height: clamp(2.2rem, 8vh, 4.5rem);
+  --trigger-size: calc(
+    var(--page-width) * (var(--matchform-side-panel-percent) - 0.02)
+  );
+  --trigger-stop-image-height: 70%;
+  --trigger-stop-image-background-size: calc(var(--page-height) * 0.017)
+    calc(var(--page-height) * 0.017);
+  --trigger-reset-height: calc(var(--page-height) * 0.08);
+  --trigger-margin-bottom: calc(var(--page-height) * 0.035);
 
   /* Match Form Submit/Replay Sizing Variables */
   --submitreplay-div-height: var(--matchform-element-height);
-  --submitreplay-div-margin-bottom: 1vh;
-  --submitreplay-button-margin-top: 5.7vh;
-  --submitreplay-button-margin-bottom: 4.4vh;
-  --submitreplay-text-margin-top: -1vh;
-  --submitreplay-label-margin-top: 2vh;
-  --submit-image-margin-top: -3.5vh;
-  --submit-image-size: clamp(2rem, 4.8vh, 3.2rem);
+  --submitreplay-div-margin-bottom: calc(var(--page-height) * 0.01);
+  --submitreplay-label-margin-top: calc(var(--page-height) * 0.02);
+  --submit-image-size: calc(var(--page-height) * 0.048);
 
   /* General Cycles Sizing Variables */
-  --cycle-margin-top: 5.7vh;
-  --cycle-margin-bottom: 4.4vh;
-  --cycle-size: clamp(3rem, 6.5vh, 4.5rem);
-  --cycle-top: 4vh;
-  --cycle-image-height: 2vh;
-  --cycle-image-background-size: 1.7vh 1.7vh;
-  --cycle-image-background-position: 2vh 0vh;
+  --cycle-size: calc(var(--page-height) * 0.065);
+  --cycle-image-height: calc(var(--page-height) * 0.02);
 
   /* Score Cycle Sizing Variables */
-  --score-top: 13vh;
   --score-image-height: clamp(1.2rem, 3vh, 2rem);
 
   /* Shuttle Cycle Sizing Variables */
-  --shuttle-top: 22vh;
 
   /* Hub Switch Cycle Sizing Variables */
-  --hubSwitch-top: 31vh;
 
   /* Home Page Sizing Variables */
-  --new-matchpit-button-height: clamp(3rem, 8vh, 5rem);
-  --new-matchpit-button-width: clamp(14rem, 50vw, 22rem);
-  --home-text-padding-top: 5px;
-  --home-assigned-h-padding-top: 10px;
-  --home-refresh-container-bottom: -14px;
-  --home-refresh-container-right: 17px;
-  --home-refresh-button-margin-top: 5.7vh;
-  --home-refresh-button-margin-bottom: 4.4vh;
-  --home-text-bottom-margin: 1.5vh;
-  --refresh-button-size: clamp(3.5rem, 7.9vh, 5rem);
+  --new-matchpit-button-height: calc(var(--page-height) * 0.08);
+  --new-matchpit-button-width: calc(var(--page-width) * 0.7);
+  --home-text-padding-top: calc(var(--page-height) * 0);
+  --home-assigned-h-padding-top: calc(var(--page-height) * 0.01);
+  --home-refresh-container-bottom: calc(var(--page-height) * 0.03);
+  --home-refresh-container-right: calc(
+    var(--home-refresh-container-bottom) * 1
+  );
+  --home-refresh-button-margin-top: calc(var(--page-height) * 0.057);
+  --home-text-bottom-margin: calc(var(--page-height) * 0.015);
+  --refresh-button-size: calc(var(--page-height) * 0.079);
 
   /* Leader Board Sizing Variables */
-  --leader-board-element-height: clamp(2.2rem, 5vh, 3.2rem);
+  --leader-board-element-height: calc(var(--page-height) * 0.05);
 
   /* Settings Sizing Variables */
+  --settings-header-height: calc(var(--font-size-large) * 2.52);
   --settings-element-width: 80%;
-  --settings-element-height: calc(var(--font-size-large) * 2);
-  --settings-element-spacing: calc(var(--font-size-small) / 2);
-  --settings-debug-image-offset: 2vh;
-  --settings-themedrop-padding-top: 5px;
-  --settings-themedrop-height: 30px;
-  --settings-themedrop-text-width: 70vw;
-  --settings-themedrop-margin-top: 10%;
-  --settings-themedrop-padding-bottom: 0.5vh;
+  --settings-element-height: calc(var(--font-size-large) * 2.1);
+  --settings-element-spacing: calc(var(--font-size-small) / 2.1);
+  --settings-themedrop-padding-bottom: calc(var(--page-height) * 0.005);
   --debug-element-width: 90%;
 }
 
