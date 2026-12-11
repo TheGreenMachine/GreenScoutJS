@@ -17,6 +17,7 @@ import Settings from "./components/Settings";
 import SettingsDebug from "./components/settings-sub-pages/debug/SettingsDebug";
 import SettingsThemes from "./components/settings-sub-pages/themes/SettingsThemes";
 import { useState, useEffect } from "react";
+import Pitform from "./components/pitform/pitform";
 
 function App() {
   const getIpAddress = async () => {
@@ -76,7 +77,7 @@ function App() {
             path="/pitscout"
             element={
               <ProtectedRoute>
-                <Matchform />
+                <Pitform />
               </ProtectedRoute>
             }
           />
