@@ -58,7 +58,7 @@ export default defineConfig(({ mode }) => {
       __THEME_NAMES__: JSON.stringify(themeNames),
     },
     plugins: [react()],
-    base: mode === "android" ? "./" : "/GreenScoutJS/",
+    base: mode === "android" ? "/" : "/GreenScoutJS/",
     resolve: {
       alias: {
         "@api": path.resolve(__dirname, "src/api/index.js"),

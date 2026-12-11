@@ -83,14 +83,12 @@ html {
   --offline-color-end: rgb(255, 0, 0);
 
   /* Device sizing variables */
-  --height: 1024px;
-  --width: 600px;
-  --inspect-height-change: calc(
-    2721025421/1666650000
-  ); /* calc(2721025421/1666650000) */
-  --inspect-width-change: calc(49/30); /* calc(49/30) */
-  --page-height: calc(950px * var(--inspect-height-change));
-  --page-width: calc(600px * var(--inspect-width-change));
+  --height: 100vh; /* fallback for old WebViews */
+  --height: 100dvh;
+  --width: 100vw;
+  --width: 100dvw;
+  --page-height: var(--height);
+  --page-width: var(--width);
 
   /* General Sizing Variables */
   --font-size-large: calc(var(--page-height) * 0.05);
