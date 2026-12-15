@@ -22,9 +22,6 @@ function NavComponent() {
   function navLeaderBoard() {
     handleNavigation("/leaderBoard");
   }
-  function navPitScouting() {
-    handleNavigation("/pitscout")
-  }
   function navSettings() {
     handleNavigation("/settings");
   }
@@ -63,9 +60,6 @@ function NavComponent() {
           </button>
           <button className="textp animated-accent" onClick={navForm}>
             <span>Match Form</span>
-          </button>
-          <button className="textp animated-accent" onClick={navPitScouting}>
-            <span>Pit Scouting</span>
           </button>
           <button className="textp animated-accent" onClick={navLeaderBoard}>
             <span>Leader Board</span>

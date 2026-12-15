@@ -17,7 +17,6 @@ import Settings from "./components/Settings";
 import SettingsDebug from "./components/settings-sub-pages/debug/SettingsDebug";
 import SettingsThemes from "./components/settings-sub-pages/themes/SettingsThemes";
 import { useState, useEffect } from "react";
-import Pitform from "./components/pitform/pitform";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -78,14 +77,6 @@ function App() {
             element={
               <ProtectedRoute>
                 <Matchform />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/pitscout"
-            element={
-              <ProtectedRoute>
-                <Pitform />
               </ProtectedRoute>
             }
           />
