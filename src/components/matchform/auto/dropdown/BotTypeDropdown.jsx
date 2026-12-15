@@ -12,10 +12,10 @@ function BotTypeDropdown({ value, onChange, name }) {
         value={value}
         onChange={onChange}
       >
-        <option>Select</option>
-        <option>Mainly Shuttles</option>
-        <option>Mainly Shoots</option>
-        <option>Mixture</option>
+         <option>Select</option>
+        <option>Blockers/defenders</option>
+        <option>Big Dumper</option>
+        <option>Mobile shooter</option>
       </select>
     </div>
   );
