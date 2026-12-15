@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <!-- Standard favicon -->
     <link rel="icon" href="/src/assets/favicon/favicon.ico" sizes="any" />
     <!-- For Apple devices -->
@@ -29,7 +34,7 @@
       const link = document.createElement("link");
       link.id = "dynamic-theme";
       link.rel = "stylesheet";
-      link.href = `/GreenScoutJS/themes/${localStorage.getItem("app-theme") ?? "Green"}.css`;
+      link.href = `%BASE_URL%themes/${localStorage.getItem("app-theme") ?? "Green"}.css`;
       document.head.appendChild(link);
 
       const offline = (getIsOffline() ? "1" : "0") ?? "0";

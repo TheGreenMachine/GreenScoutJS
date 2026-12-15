@@ -47,7 +47,6 @@
 
 #refreshButton {
   margin-top: var(--home-refresh-button-margin-top);
-  margin-bottom: var(--home-refresh-button-margin-bottom);
   border: 1px var(--border-color-active);
   border-radius: var(--border-radius);
   box-shadow: 0px 4px 5px var(--drop-shadow-color);

@@ -9,6 +9,7 @@ if (localStorage.getItem("USE_BACKEND") === "true") {
 
 export const api = axios.create({
   baseURL: SERVER,
+  withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
 
