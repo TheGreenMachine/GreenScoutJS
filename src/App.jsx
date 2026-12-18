@@ -16,8 +16,8 @@ import LeaderBoard from "./components/leaderboard/LeaderBoard";
 import Settings from "./components/Settings";
 import SettingsDebug from "./components/settings-sub-pages/debug/SettingsDebug";
 import SettingsThemes from "./components/settings-sub-pages/themes/SettingsThemes";
-import { useState, useEffect } from "react";
 import Pitform from "./components/pitform/Pitform";
+import { useState, useEffect } from "react";
 
 function App() {
   const [theme, setTheme] = useState(() => {

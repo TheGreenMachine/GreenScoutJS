@@ -19,11 +19,11 @@ function NavComponent() {
   function navForm() {
     handleNavigation("/scout");
   }
+  function navPitScouting() {
+    handleNavigation("/pitscout");
+  }
   function navLeaderBoard() {
     handleNavigation("/leaderBoard");
-  }
-  function navPitScouting() {
-    handleNavigation("/pitscout")
   }
   function navSettings() {
     handleNavigation("/settings");
