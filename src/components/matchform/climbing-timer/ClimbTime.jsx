@@ -5,6 +5,12 @@ function ClimbTime({ runningBool, time, setTime, name, onChange }) {
   const timerRef = useRef(null);
   const startRef = useRef(null);
   const lastTimeRef = useRef(0);
+  const onChangeRef = useRef(onChange);
+
+  // Always call the newest onChange without making the effect depend on it
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  });
 
   useEffect(() => {
     if (runningBool) {
@@ -17,7 +23,7 @@ function ClimbTime({ runningBool, time, setTime, name, onChange }) {
     } else {
       clearInterval(timerRef.current);
       if (lastTimeRef.current > 0) {
-        onChange({
+        onChangeRef.current({
           target: {
             name: name,
             value: (lastTimeRef.current / 1000).toFixed(2),
@@ -27,7 +33,7 @@ function ClimbTime({ runningBool, time, setTime, name, onChange }) {
     }
 
     return () => clearInterval(timerRef.current);
-  }, [runningBool, name, onChange, setTime]);
+  }, [runningBool, name, setTime]);
 
   return (
     <div className="child" id="climbtimehead">
